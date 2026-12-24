@@ -1,0 +1,432 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0000010000000000000001 /* AbyaIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000001 /* AbyaIOSApp.swift */; };
+		AA0000020000000000000001 /* RootContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000020000000000000001 /* RootContainerView.swift */; };
+		AA0000030000000000000001 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000030000000000000001 /* MainTabView.swift */; };
+		AA0000040000000000000001 /* CommandTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000040000000000000001 /* CommandTabView.swift */; };
+		AA0000050000000000000001 /* ConversationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000050000000000000001 /* ConversationDetailView.swift */; };
+		AA0000060000000000000001 /* StudioTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000060000000000000001 /* StudioTabView.swift */; };
+		AA0000070000000000000001 /* AgentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000070000000000000001 /* AgentDetailView.swift */; };
+		AA0000080000000000000001 /* SystemTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000080000000000000001 /* SystemTabView.swift */; };
+		AA0000090000000000000001 /* ExecutionsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000090000000000000001 /* ExecutionsListView.swift */; };
+		AA0000100000000000000001 /* ApprovalsInboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000100000000000000001 /* ApprovalsInboxView.swift */; };
+		AA0000110000000000000001 /* UsageSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000110000000000000001 /* UsageSummaryView.swift */; };
+		AA0000120000000000000001 /* SettingsDiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000120000000000000001 /* SettingsDiagnosticsView.swift */; };
+		AA0000130000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000130000000000000001 /* Assets.xcassets */; };
+		AA0000140000000000000001 /* HarnessContracts in Frameworks */ = {isa = PBXBuildFile; productRef = PP0000010000000000000001 /* HarnessContracts */; };
+		AA0000150000000000000001 /* HarnessClient in Frameworks */ = {isa = PBXBuildFile; productRef = PP0000020000000000000001 /* HarnessClient */; };
+		AA0000160000000000000001 /* HarnessIOSCore in Frameworks */ = {isa = PBXBuildFile; productRef = PP0000030000000000000001 /* HarnessIOSCore */; };
+		AA0000200000000000000001 /* AbyaAgentIOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000200000000000000001 /* AbyaAgentIOSTests.swift */; };
+		AA0000210000000000000001 /* HarnessContracts in Frameworks */ = {isa = PBXBuildFile; productRef = PP0000040000000000000001 /* HarnessContracts */; };
+		AA0000220000000000000001 /* HarnessClient in Frameworks */ = {isa = PBXBuildFile; productRef = PP0000050000000000000001 /* HarnessClient */; };
+		AA0000230000000000000001 /* HarnessIOSCore in Frameworks */ = {isa = PBXBuildFile; productRef = PP0000060000000000000001 /* HarnessIOSCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CC0000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EE0000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TT0000010000000000000001;
+			remoteInfo = abyaAgentIOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BB0000010000000000000001 /* AbyaIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AbyaIOSApp.swift; sourceTree = "<group>"; };
+		BB0000020000000000000001 /* RootContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootContainerView.swift; sourceTree = "<group>"; };
+		BB0000030000000000000001 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		BB0000040000000000000001 /* CommandTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandTabView.swift; sourceTree = "<group>"; };
+		BB0000050000000000000001 /* ConversationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationDetailView.swift; sourceTree = "<group>"; };
+		BB0000060000000000000001 /* StudioTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioTabView.swift; sourceTree = "<group>"; };
+		BB0000070000000000000001 /* AgentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentDetailView.swift; sourceTree = "<group>"; };
+		BB0000080000000000000001 /* SystemTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemTabView.swift; sourceTree = "<group>"; };
+		BB0000090000000000000001 /* ExecutionsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecutionsListView.swift; sourceTree = "<group>"; };
+		BB0000100000000000000001 /* ApprovalsInboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApprovalsInboxView.swift; sourceTree = "<group>"; };
+		BB0000110000000000000001 /* UsageSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageSummaryView.swift; sourceTree = "<group>"; };
+		BB0000120000000000000001 /* SettingsDiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsDiagnosticsView.swift; sourceTree = "<group>"; };
+		BB0000130000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BB0000200000000000000001 /* AbyaAgentIOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AbyaAgentIOSTests.swift; sourceTree = "<group>"; };
+		BB0000300000000000000001 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		BB0000310000000000000001 /* Development.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Development.xcconfig; sourceTree = "<group>"; };
+		BB0000320000000000000001 /* Distribution.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Distribution.xcconfig; sourceTree = "<group>"; };
+		BB0000900000000000000001 /* abyaAgentIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = abyaAgentIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000910000000000000001 /* abyaAgentIOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = abyaAgentIOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FF0000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000140000000000000001 /* HarnessContracts in Frameworks */,
+				AA0000150000000000000001 /* HarnessClient in Frameworks */,
+				AA0000160000000000000001 /* HarnessIOSCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF0000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000210000000000000001 /* HarnessContracts in Frameworks */,
+				AA0000220000000000000001 /* HarnessClient in Frameworks */,
+				AA0000230000000000000001 /* HarnessIOSCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GG0000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				GG0000020000000000000001 /* HarnessIOSApp */,
+				GG0000060000000000000001 /* HarnessIOSAppTests */,
+				GG0000070000000000000001 /* Config */,
+				GG0000080000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		GG0000020000000000000001 /* HarnessIOSApp */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000001 /* AbyaIOSApp.swift */,
+				BB0000020000000000000001 /* RootContainerView.swift */,
+				BB0000030000000000000001 /* MainTabView.swift */,
+				BB0000130000000000000001 /* Assets.xcassets */,
+				GG0000030000000000000001 /* Command */,
+				GG0000040000000000000001 /* Studio */,
+				GG0000050000000000000001 /* System */,
+			);
+			path = HarnessIOSApp;
+			sourceTree = "<group>";
+		};
+		GG0000030000000000000001 /* Command */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000040000000000000001 /* CommandTabView.swift */,
+				BB0000050000000000000001 /* ConversationDetailView.swift */,
+			);
+			path = Command;
+			sourceTree = "<group>";
+		};
+		GG0000040000000000000001 /* Studio */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000060000000000000001 /* StudioTabView.swift */,
+				BB0000070000000000000001 /* AgentDetailView.swift */,
+			);
+			path = Studio;
+			sourceTree = "<group>";
+		};
+		GG0000050000000000000001 /* System */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000080000000000000001 /* SystemTabView.swift */,
+				BB0000090000000000000001 /* ExecutionsListView.swift */,
+				BB0000100000000000000001 /* ApprovalsInboxView.swift */,
+				BB0000110000000000000001 /* UsageSummaryView.swift */,
+				BB0000120000000000000001 /* SettingsDiagnosticsView.swift */,
+			);
+			path = System;
+			sourceTree = "<group>";
+		};
+		GG0000060000000000000001 /* HarnessIOSAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000200000000000000001 /* AbyaAgentIOSTests.swift */,
+			);
+			path = HarnessIOSAppTests;
+			sourceTree = "<group>";
+		};
+		GG0000070000000000000001 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000300000000000000001 /* Base.xcconfig */,
+				BB0000310000000000000001 /* Development.xcconfig */,
+				BB0000320000000000000001 /* Distribution.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		GG0000080000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000900000000000000001 /* abyaAgentIOS.app */,
+				BB0000910000000000000001 /* abyaAgentIOSTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		TT0000010000000000000001 /* abyaAgentIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = LL0000020000000000000001 /* Build configuration list for PBXNativeTarget "abyaAgentIOS" */;
+			buildPhases = (
+				SS0000010000000000000001 /* Sources */,
+				FF0000010000000000000001 /* Frameworks */,
+				RR0000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = abyaAgentIOS;
+			packageProductDependencies = (
+				PP0000010000000000000001 /* HarnessContracts */,
+				PP0000020000000000000001 /* HarnessClient */,
+				PP0000030000000000000001 /* HarnessIOSCore */,
+			);
+			productName = abyaAgentIOS;
+			productReference = BB0000900000000000000001 /* abyaAgentIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		TT0000020000000000000001 /* abyaAgentIOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = LL0000030000000000000001 /* Build configuration list for PBXNativeTarget "abyaAgentIOSTests" */;
+			buildPhases = (
+				SS0000020000000000000001 /* Sources */,
+				FF0000020000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DD0000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = abyaAgentIOSTests;
+			packageProductDependencies = (
+				PP0000040000000000000001 /* HarnessContracts */,
+				PP0000050000000000000001 /* HarnessClient */,
+				PP0000060000000000000001 /* HarnessIOSCore */,
+			);
+			productName = abyaAgentIOSTests;
+			productReference = BB0000910000000000000001 /* abyaAgentIOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EE0000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					TT0000010000000000000001 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					TT0000020000000000000001 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = TT0000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = LL0000010000000000000001 /* Build configuration list for PBXProject "abyaAgentIOS" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = GG0000010000000000000001;
+			packageReferences = (
+				XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = GG0000080000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				TT0000010000000000000001 /* abyaAgentIOS */,
+				TT0000020000000000000001 /* abyaAgentIOSTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RR0000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000130000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SS0000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000010000000000000001 /* AbyaIOSApp.swift in Sources */,
+				AA0000020000000000000001 /* RootContainerView.swift in Sources */,
+				AA0000030000000000000001 /* MainTabView.swift in Sources */,
+				AA0000040000000000000001 /* CommandTabView.swift in Sources */,
+				AA0000050000000000000001 /* ConversationDetailView.swift in Sources */,
+				AA0000060000000000000001 /* StudioTabView.swift in Sources */,
+				AA0000070000000000000001 /* AgentDetailView.swift in Sources */,
+				AA0000080000000000000001 /* SystemTabView.swift in Sources */,
+				AA0000090000000000000001 /* ExecutionsListView.swift in Sources */,
+				AA0000100000000000000001 /* ApprovalsInboxView.swift in Sources */,
+				AA0000110000000000000001 /* UsageSummaryView.swift in Sources */,
+				AA0000120000000000000001 /* SettingsDiagnosticsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SS0000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000200000000000000001 /* AbyaAgentIOSTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DD0000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TT0000010000000000000001 /* abyaAgentIOS */;
+			targetProxy = CC0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		KK0000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000310000000000000001 /* Development.xcconfig */;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		KK0000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000320000000000000001 /* Distribution.xcconfig */;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		KK0000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000310000000000000001 /* Development.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		KK0000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000320000000000000001 /* Distribution.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		KK0000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000310000000000000001 /* Development.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = local.abya.abyaAgent.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/abyaAgentIOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/abyaAgentIOS";
+			};
+			name = Debug;
+		};
+		KK0000060000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000320000000000000001 /* Distribution.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = local.abya.abyaAgent.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/abyaAgentIOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/abyaAgentIOS";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		LL0000010000000000000001 /* Build configuration list for PBXProject "abyaAgentIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				KK0000010000000000000001 /* Debug */,
+				KK0000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		LL0000020000000000000001 /* Build configuration list for PBXNativeTarget "abyaAgentIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				KK0000030000000000000001 /* Debug */,
+				KK0000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		LL0000030000000000000001 /* Build configuration list for PBXNativeTarget "abyaAgentIOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				KK0000050000000000000001 /* Debug */,
+				KK0000060000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		PP0000010000000000000001 /* HarnessContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */;
+			productName = HarnessContracts;
+		};
+		PP0000020000000000000001 /* HarnessClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */;
+			productName = HarnessClient;
+		};
+		PP0000030000000000000001 /* HarnessIOSCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */;
+			productName = HarnessIOSCore;
+		};
+		PP0000040000000000000001 /* HarnessContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */;
+			productName = HarnessContracts;
+		};
+		PP0000050000000000000001 /* HarnessClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */;
+			productName = HarnessClient;
+		};
+		PP0000060000000000000001 /* HarnessIOSCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = XX0000010000000000000001 /* XCLocalSwiftPackageReference ".." */;
+			productName = HarnessIOSCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = EE0000010000000000000001 /* Project object */;
+}

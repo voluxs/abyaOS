@@ -1,0 +1,33 @@
+// Shared base build settings for abyaAgentIOS (iOS companion).
+// No personal signing identifiers, no global ATS exceptions, and no paid capabilities.
+
+PRODUCT_NAME = abyaAgentIOS
+INFOPLIST_KEY_CFBundleDisplayName = abya
+PRODUCT_BUNDLE_IDENTIFIER = local.abya.abyaAgent.ios
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+IPHONEOS_DEPLOYMENT_TARGET = 18.0
+SWIFT_VERSION = 6.0
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+ALWAYS_SEARCH_USER_PATHS = NO
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+TARGETED_DEVICE_FAMILY = 1
+
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO
+
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+
+#include? "Local.xcconfig"
+
+INFOPLIST_KEY_NSCameraUsageDescription = Scan the temporary pairing code displayed by your Mac.
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = Connect with your confirmed Mac over encrypted private Wi-Fi for live abya companion sessions.

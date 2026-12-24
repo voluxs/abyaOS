@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/agents/v1/schema-draft.json",
+  "title": "Agents Wire Contract v1 (Unified Local Runtime <-> Apple Client)",
+  "description": "Versioned wire contract between the Rust runtime (runtime/) and native Apple clients (clients/apple/) under TDR-AGENTS-004.",
+  "x-status": "ACTIVE-LOCAL-SLICE (TDR-AGENTS-004)",
+  "x-contract-version": "agents/v1-draft",
+  "$defs": {
+    "CompanionSelection": {
+      "type": "object",
+      "required": [
+        "conversation_id",
+        "workspace_id",
+        "agent_id",
+        "agent_revision",
+        "created_at_ms"
+      ],
+      "properties": {
+        "conversation_id": {
+          "type": "string"
+        },
+        "workspace_id": {
+          "type": "string"
+        },
+        "agent_id": {
+          "type": "string"
+        },
+        "agent_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "created_at_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompanionSnapshot": {
+      "type": "object",
+      "required": [
+        "version",
+        "title",
+        "agent",
+        "messages",
+        "memories"
+      ],
+      "properties": {
+        "version": {
+          "const": "abya-read-1"
+        },
+        "title": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "messages": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "role",
+              "content",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "content": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "memories": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "content",
+              "scope"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "agent",
+                  "workspace"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuntimeHealth": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "status",
+        "runtime_version",
+        "is_simulated",
+        "idle_inference_calls"
+      ],
+      "properties": {
+        "contract_version": { "type": "string", "const": "agents/v1-draft" },
+        "status": { "type": "string", "enum": ["ok", "degraded", "starting"] },
+        "runtime_version": { "type": "string", "minLength": 1 },
+        "is_simulated": { "type": "boolean" },
+        "idle_inference_calls": { "type": "integer", "minimum": 0 },
+        "pid": { "type": "integer", "minimum": 0 },
+        "uptime_ms": { "type": "integer", "minimum": 0 },
+        "emergency_stopped": { "type": "boolean" },
+        "active_executions": { "type": "integer", "minimum": 0 },
+        "queued_executions": { "type": "integer", "minimum": 0 },
+        "max_concurrent_jobs": { "type": "integer", "minimum": 1 },
+        "queue_capacity": { "type": "integer", "minimum": 1 },
+        "persistence_status": { "type": "string" },
+        "provider_status": { "type": "string" },
+        "reconciled_on_startup": { "type": "integer", "minimum": 0 },
+        "cursor": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "AgentAvailability": {
+      "type": "string",
+      "enum": ["created", "active", "paused", "archived", "deleted"]
+    },
+    "ExecutionStatus": {
+      "type": "string",
+      "enum": ["queued", "running", "waiting", "completed", "failed", "cancelled"]
+    },
+    "UsageQuality": {
+      "type": "string",
+      "enum": ["simulated", "estimated", "reported", "unavailable"]
+    },
+    "AgentInferencePolicy": {
+      "type": "object",
+      "properties": {
+        "provider_id": { "type": "string" },
+        "model_id": { "type": "string" },
+        "reasoning_effort": { "type": ["string", "null"] },
+        "max_output_tokens": { "type": "integer", "minimum": 1 },
+        "timeout_ms": { "type": "integer", "minimum": 0 },
+        "latency_ms": { "type": "integer", "minimum": 0 },
+        "max_calls_per_root": { "type": "integer", "minimum": 1 },
+        "max_delegation_depth": { "type": "integer", "minimum": 1 },
+        "quota_tokens": { "type": ["integer", "null"] },
+        "simulated_mode": { "type": "string", "enum": ["normal", "fail", "timeout", "rate_limit", "malformed_stream"] }
+      }
+    },
+    "AgentSummary": {
+      "type": "object",
+      "required": ["id", "name", "role", "workspace_id", "availability", "revision"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "workspace_id": { "type": "string", "minLength": 1 },
+        "availability": { "$ref": "#/$defs/AgentAvailability" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "instructions": { "type": "string" },
+        "model_policy": { "type": "string" },
+        "inference_policy": { "$ref": "#/$defs/AgentInferencePolicy" },
+        "capabilities": { "type": "array", "items": { "type": "string" } },
+        "knowledge_ids": { "type": "array", "items": { "type": "string" } },
+        "is_orchestrator": { "type": "boolean" },
+        "created_at_ms": { "type": "integer", "minimum": 0 },
+        "updated_at_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "GraphEdge": {
+      "type": "object",
+      "required": ["from_agent_id", "to_agent_id", "allow_delegation", "max_depth", "enabled"],
+      "properties": {
+        "from_agent_id": { "type": "string", "minLength": 1 },
+        "to_agent_id": { "type": "string", "minLength": 1 },
+        "allow_delegation": { "type": "boolean" },
+        "allow_context_sharing": { "type": "boolean" },
+        "require_approval": { "type": "boolean" },
+        "max_depth": { "type": "integer", "minimum": 1 },
+        "enabled": { "type": "boolean" }
+      }
+    },
+    "ErrorEnvelope": {
+      "type": "object",
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" }
+      }
+    },
+    "KnowledgeDocument": {
+      "type": "object",
+      "required": ["id", "title", "scope", "owner_id", "source_authority", "content", "revision"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "scope": { "type": "string", "enum": ["global", "workspace", "agent"] },
+        "owner_id": { "type": "string" },
+        "source_authority": { "type": "string", "enum": ["owner", "agent_observation"] },
+        "use_as_memory": { "type": "boolean", "default": false, "description": "Explicit owner opt-in for agent or workspace context." },
+        "content": { "type": "string" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "created_at_ms": { "type": "integer", "minimum": 0 },
+        "updated_at_ms": { "type": "integer", "minimum": 0 },
+        "deleted": { "type": "boolean" },
+        "content_hash": { "type": "string" }
+      }
+    },
+    "ExecutionRecord": {
+      "type": "object",
+      "required": ["execution_id", "root_execution_id", "agent_id", "prompt", "status", "output", "estimated_tokens", "is_simulated"],
+      "properties": {
+        "execution_id": { "type": "string" },
+        "root_execution_id": { "type": "string" },
+        "parent_execution_id": { "type": ["string", "null"] },
+        "depth": { "type": "integer", "minimum": 0 },
+        "delegation_path": { "type": "array", "items": { "type": "string" } },
+        "delegated_to": { "type": ["string", "null"] },
+        "agent_id": { "type": "string" },
+        "agent_revision": { "type": "integer", "minimum": 0 },
+        "workspace_id": { "type": "string" },
+        "prompt": { "type": "string" },
+        "status": { "$ref": "#/$defs/ExecutionStatus" },
+        "output": { "type": "string" },
+        "model_id": { "type": "string" },
+        "input_tokens": { "type": ["integer", "null"] },
+        "output_tokens": { "type": ["integer", "null"] },
+        "estimated_tokens": { "type": "integer", "minimum": 0 },
+        "usage_quality": { "$ref": "#/$defs/UsageQuality" },
+        "is_simulated": { "type": "boolean" },
+        "requires_approval_id": { "type": ["string", "null"] },
+        "retrieved_knowledge_ids": { "type": "array", "items": { "type": "string" } },
+        "error_code": { "type": ["string", "null"] },
+        "error_message": { "type": ["string", "null"] },
+        "uncertain_external_effect": { "type": "boolean" },
+        "reconciled_after_restart": { "type": "boolean" },
+        "created_at_ms": { "type": "integer", "minimum": 0 },
+        "started_at_ms": { "type": ["integer", "null"] },
+        "completed_at_ms": { "type": ["integer", "null"] }
+      }
+    },
+    "ApprovalRequest": {
+      "type": "object",
+      "required": ["id", "execution_id", "agent_id", "operation", "reason", "scope", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "execution_id": { "type": "string" },
+        "agent_id": { "type": "string" },
+        "agent_revision": { "type": "integer", "minimum": 0 },
+        "operation": { "type": "string" },
+        "operation_hash": { "type": "string" },
+        "reason": { "type": "string" },
+        "scope": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "denied", "expired", "cancelled"] },
+        "created_at_ms": { "type": "integer", "minimum": 0 },
+        "expires_at_ms": { "type": "integer", "minimum": 0 },
+        "decided_at_ms": { "type": ["integer", "null"] }
+      }
+    },
+    "AuditEvent": {
+      "type": "object",
+      "required": ["id", "timestamp_ms", "category", "action", "outcome", "detail"],
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp_ms": { "type": "integer", "minimum": 0 },
+        "category": { "type": "string" },
+        "action": { "type": "string" },
+        "actor": { "type": "string" },
+        "target": { "type": "string" },
+        "outcome": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    },
+    "ConversationRecord": {
+      "type": "object",
+      "required": ["id", "title", "agent_id", "workspace_id", "status", "created_at_ms", "updated_at_ms"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "agent_id": { "type": "string" },
+        "workspace_id": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "archived", "deleted"] },
+        "created_at_ms": { "type": "integer", "minimum": 0 },
+        "updated_at_ms": { "type": "integer", "minimum": 0 },
+        "message_count": { "type": "integer", "minimum": 0 },
+        "last_message_preview": { "type": "string" }
+      }
+    },
+    "ConversationMessage": {
+      "type": "object",
+      "required": ["id", "conversation_id", "role", "agent_id", "content", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "conversation_id": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "agent_id": { "type": "string" },
+        "content": { "type": "string" },
+        "execution_id": { "type": ["string", "null"] },
+        "model_id": { "type": ["string", "null"] },
+        "provider_id": { "type": ["string", "null"] },
+        "status": { "type": "string", "enum": ["complete", "streaming", "waiting", "failed", "cancelled"] },
+        "usage_quality": { "type": ["string", "null"] },
+        "estimated_tokens": { "type": "integer", "minimum": 0 },
+        "is_simulated": { "type": "boolean" },
+        "created_at_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ProviderDescriptor": {
+      "type": "object",
+      "required": ["id", "display_name", "is_simulated", "enabled", "status", "auth_state"],
+      "properties": {
+        "id": { "type": "string" },
+        "display_name": { "type": "string" },
+        "is_simulated": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "status": { "type": "string" },
+        "auth_state": { "type": "string" },
+        "disabled_reason": { "type": ["string", "null"] },
+        "supports_streaming": { "type": "boolean" },
+        "vault_backend": { "type": "string" }
+      }
+    }
+  }
+}

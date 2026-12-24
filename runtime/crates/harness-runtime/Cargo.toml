@@ -1,0 +1,21 @@
+[package]
+name = "harness-runtime"
+version = "0.2.0"
+edition = "2021"
+description = "Personal Agent Harness local runtime daemon, bounded Tokio supervisor, and health snapshot CLI (TDR-AGENTS-002 / TDR-AGENTS-004)."
+
+[dependencies]
+harness-domain = { path = "../harness-domain" }
+tokio = { version = "=1.55.0", default-features = false, features = ["rt-multi-thread", "sync", "time", "macros", "net"] }
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "query", "tokio"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+tokio-stream = "=0.1.19"
+futures-util = "=0.3.34"
+rusqlite = { version = "=0.32.1", features = ["bundled", "backup"] }
+reqwest = { version = "=0.12.28", default-features = false, features = ["rustls-tls", "json", "stream"] }
+sha2 = "=0.10.9"
+base64 = "=0.22.1"
+
+[features]
+pairing-preview = []

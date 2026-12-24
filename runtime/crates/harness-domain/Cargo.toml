@@ -1,0 +1,7 @@
+[package]
+name = "harness-domain"
+version = "0.1.0"
+edition = "2021"
+description = "Platform-independent persistent agent domain types, state machine, and default-deny capability policy (std-only, ADR-015)."
+
+[dependencies]

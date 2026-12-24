@@ -1,0 +1,33 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+
+# Swift / Xcode build artifacts
+.build/
+.swiftpm/
+DerivedData/
+**/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/
+
+# OS & editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~
+
+# Secrets & local environment (never commit)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.mobileprovision
+secrets/
+
+# Physical separation guardrails (ADR-011/012)
+knowledge/
+local/
+
+# Optional untracked local Xcode signing/bundle override for iOS Personal Team
+clients/apple/iOS/Config/Local.xcconfig

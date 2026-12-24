@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/harness-domain",
+    "crates/harness-runtime",
+]
